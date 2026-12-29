@@ -1,0 +1,6 @@
+{
+  "name": "MADINA FRANCE",
+  "description": "Official community website for Madina France, a village in the Sédhiou Region of Senegal. Our Village. Our Heritage. Our Future.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
