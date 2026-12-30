@@ -20,11 +20,11 @@ interface HomePageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const HERO_FALLBACK = '/src/assets/images/madina_hero_illustration_1798020431026.jpg';
-const SCHOOL_IMG = '/src/assets/images/primary_school_concept_1798020432491.jpg';
-const CLEAN_WATER_IMG = '/src/assets/images/clean_water_concept_1798020431972.jpg';
-const HERITAGE_IMG = '/src/assets/images/madina_og_banner_1798020433166.jpg';
-const WELL_IMG = '/src/assets/images/traditional_well_concept_1798020432236.jpg';
+const HERO_FALLBACK = '/assets/aistudio/1001415160_1bbeca1e.jpg';
+const COMMUNITY_IMG = '/assets/aistudio/1001415140_0538e2d7.jpg';
+const STREET_IMG = '/assets/aistudio/1001415179_39d6ec0e.jpg';
+const BUILDING_IMG = '/assets/aistudio/1001415143_6e008e8f.jpg';
+const ROOFS_IMG = '/assets/aistudio/1001415146_37143612.jpg';
 
 export function HomePage({
   settings,
@@ -39,7 +39,7 @@ export function HomePage({
     mediaItems.find((m) => !m.isConceptual && m.mediaType === 'photo') ||
     null;
   const heroSrc = heroMedia?.mediaUrl || HERO_FALLBACK;
-  const heroIsConceptual = heroMedia ? heroMedia.isConceptual : true;
+  const heroIsConceptual = heroMedia ? heroMedia.isConceptual : false;
 
   const homeIntro = siteContent.find((s) => s.sectionKey === 'home_intro');
   const cleanWaterProject =
@@ -65,8 +65,8 @@ export function HomePage({
       title: 'Our Community',
       description:
         'Learn about Madina France, its geographic setting in Sédhiou, community identity, and shared vision for sustainable progress.',
-      image: HERITAGE_IMG,
-      imageLabel: 'Official heritage motif illustration',
+      image: COMMUNITY_IMG,
+      imageLabel: 'Community gathering photo',
       page: 'about',
       cta: 'About Madina France',
     },
@@ -75,12 +75,10 @@ export function HomePage({
       title: 'Village Gallery',
       description:
         authenticPhotoCount > 0
-          ? `Browse ${authenticPhotoCount} uploaded community media item${authenticPhotoCount === 1 ? '' : 's'} alongside village exploration visuals.`
+          ? `Browse ${authenticPhotoCount} authentic photographs of village life, homes, pathways, farmland, and gatherings.`
           : 'A dedicated home for authentic photographs and videos of village life, homes, pathways, and surroundings.',
-      image: firstAuthenticPhoto?.mediaUrl || WELL_IMG,
-      imageLabel: firstAuthenticPhoto
-        ? 'Community photograph'
-        : 'Conceptual illustration',
+      image: firstAuthenticPhoto?.mediaUrl === HERO_FALLBACK ? STREET_IMG : (firstAuthenticPhoto?.mediaUrl || STREET_IMG),
+      imageLabel: 'Authentic village photo',
       page: 'gallery',
       cta: 'Open Gallery',
     },
@@ -89,8 +87,8 @@ export function HomePage({
       title: 'Education',
       description:
         'Supporting the primary school serving Madina France through classroom improvements, furniture, books, and learning materials.',
-      image: SCHOOL_IMG,
-      imageLabel: 'Conceptual illustration',
+      image: BUILDING_IMG,
+      imageLabel: 'Village surroundings photo',
       page: 'education',
       cta: 'Explore Education',
     },
@@ -99,8 +97,8 @@ export function HomePage({
       title: 'Community Development',
       description:
         'Honest overview of current water, infrastructure, healthcare, and livelihood challenges alongside six proposed initiatives.',
-      image: CLEAN_WATER_IMG,
-      imageLabel: 'Conceptual illustration — proposed project',
+      image: ROOFS_IMG,
+      imageLabel: 'Proposed priorities context',
       page: 'development',
       cta: 'View Priorities',
     },
@@ -120,11 +118,11 @@ export function HomePage({
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0B1C15]/95 via-[#0E241B]/65 to-[#0E241B]/30"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B1C15]/92 via-[#0E241B]/60 to-[#0E241B]/35"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0B1C15]/80 via-[#0E241B]/45 to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B1C15]/82 via-[#0E241B]/48 to-[#0E241B]/15"
           aria-hidden="true"
         />
 
@@ -227,8 +225,8 @@ export function HomePage({
               </h2>
             </div>
             <p className="text-sm text-[#5A615C] max-w-sm">
-              Every section distinguishes verified village facts from conceptual designs
-              and future aspirations.
+              Authentic village photographs paired with verified community facts and
+              proposed future priorities.
             </p>
           </div>
 
@@ -276,12 +274,12 @@ export function HomePage({
           <div className="grid grid-cols-1 lg:grid-cols-12 bg-[#143326] text-[#F8F5EE] overflow-hidden items-stretch">
             <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[420px]">
               <SafeImage
-                src={cleanWaterProject.imageUrl || CLEAN_WATER_IMG}
-                alt="Conceptual architectural illustration of the proposed Madina France Clean Water Initiative"
+                src={cleanWaterProject.imageUrl || HERO_FALLBACK}
+                alt="Panoramic view across green farmland toward the village of Madina France, Sédhiou Region, Senegal"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-3 left-3 bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989] tracking-wide">
-                Conceptual Illustration — Proposed Facility
+                Madina France — Proposed Project Area
               </div>
             </div>
 

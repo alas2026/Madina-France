@@ -19,8 +19,8 @@ interface DevelopmentPageProps {
   projects: DevelopmentProject[];
 }
 
-const WELL_IMG = '/src/assets/images/traditional_well_concept_1798020432236.jpg';
-const CLEAN_WATER_IMG = '/src/assets/images/clean_water_concept_1798020431972.jpg';
+const WELL_IMG = '/assets/aistudio/1001415146_37143612.jpg';
+const CLEAN_WATER_IMG = '/assets/aistudio/1001415160_1bbeca1e.jpg';
 
 const WATER_FUTURE_NEEDS = [
   'Properly constructed boreholes',
@@ -90,12 +90,12 @@ export function DevelopmentPage({ siteContent, projects }: DevelopmentPageProps)
             <div className="aspect-[4/3] bg-[#EFEAE0] overflow-hidden">
               <SafeImage
                 src={WELL_IMG}
-                alt="Dignified conceptual illustration of a traditional hand-dug well with rope and container"
+                alt="Village homes and shaded courtyard compounds in Madina France, Sédhiou Region, Senegal"
                 className="w-full h-full object-cover"
               />
             </div>
             <p className="px-4 py-2 text-[11px] italic text-[#5A615C] border-t border-[#EFEAE0]">
-              Conceptual illustration — awaiting authentic village photographs.
+              Authentic photograph of residential compounds in Madina France.
             </p>
           </div>
 
@@ -316,11 +316,11 @@ export function DevelopmentPage({ siteContent, projects }: DevelopmentPageProps)
             <div className="lg:col-span-6 relative min-h-[280px]">
               <SafeImage
                 src={cleanWaterHighlight?.imageUrl || CLEAN_WATER_IMG}
-                alt="Conceptual architectural rendering of proposed solar-powered borehole, elevated tank, and standpipe kiosk"
+                alt="Panoramic view of Madina France across green farmland, illustrating the village setting for the proposed Clean Water Initiative"
                 className="w-full h-full object-cover"
               />
               <p className="absolute bottom-3 left-3 right-3 sm:right-auto bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989]">
-                Conceptual Illustration — This infrastructure does not currently exist
+                Authentic Village Photo — Proposed borehole infrastructure is not yet built
               </p>
             </div>
           </div>
@@ -383,9 +383,8 @@ export function DevelopmentPage({ siteContent, projects }: DevelopmentPageProps)
                 'We invite water NGOs, hydrogeological specialists, charities, foundations, and individual supporters to discuss feasibility assessments, drilling, solar pumping, and elevated water tank construction.'}
             </p>
             <p className="text-xs text-[#5A615C]">
-              Note: All architectural imagery shown for this initiative is a conceptual
-              illustration only. No funds have been collected and no partner agreements
-              are claimed.
+              Note: Photographs show real village surroundings in Madina France. No
+              borehole funds have been collected and no partner agreements are claimed.
             </p>
           </div>
           <div className="lg:col-span-7">

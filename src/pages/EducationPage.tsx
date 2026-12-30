@@ -8,7 +8,7 @@ interface EducationPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const SCHOOL_FALLBACK = '/src/assets/images/primary_school_concept_1798020432491.jpg';
+const SCHOOL_FALLBACK = '/assets/aistudio/1001415148_660624c1.jpg';
 
 const EDUCATION_PRIORITIES = [
   {
@@ -106,7 +106,7 @@ export function EducationPage({
               alt={
                 authenticSchoolPhoto
                   ? authenticSchoolPhoto.title
-                  : 'Conceptual illustration representing primary education in rural Senegal'
+                  : 'Red-roofed white building and village courtyard surrounded by trees in Madina France'
               }
               className="w-full h-full object-cover"
             />
@@ -114,7 +114,7 @@ export function EducationPage({
           <p className="mt-2.5 text-xs italic text-[#5A615C]">
             {authenticSchoolPhoto
               ? `${authenticSchoolPhoto.title} — Authentic community photograph.`
-              : 'Conceptual illustration — authentic photographs of Madina France’s primary school will be added when available.'}
+              : 'Authentic photograph of village buildings and surroundings in Madina France.'}
           </p>
         </div>
       </div>

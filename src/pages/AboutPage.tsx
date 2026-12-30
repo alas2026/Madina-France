@@ -7,7 +7,7 @@ interface AboutPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const HERITAGE_IMG = '/src/assets/images/madina_og_banner_1798020433166.jpg';
+const HERITAGE_IMG = '/assets/aistudio/1001415179_39d6ec0e.jpg';
 
 const ABOUT_KEYS = [
   'about_intro',
@@ -55,12 +55,12 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
           <div className="aspect-[16/10] bg-[#143326] border border-[#E4DDD0] overflow-hidden">
             <SafeImage
               src={HERITAGE_IMG}
-              alt="Minimalist heritage motif graphic representing Madina France, Sédhiou Region, Senegal"
+              alt="Sunlit sandy street, painted compound wall, and shade tree in Madina France, Sédhiou Region, Senegal"
               className="w-full h-full object-cover"
             />
           </div>
           <p className="mt-2.5 text-xs italic text-[#5A615C]">
-            Official website heritage motif — deep forest green and warm gold.
+            Authentic photograph of a village street in Madina France, Sédhiou Region.
           </p>
         </div>
       </div>

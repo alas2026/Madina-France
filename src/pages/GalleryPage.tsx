@@ -41,8 +41,8 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
           Madina France Gallery
         </h1>
         <p className="mt-4 text-base text-[#3B423D] leading-relaxed">
-          Authentic village photographs and videos are always prioritised at the top.
-          Conceptual illustrations are explicitly labeled.
+          Explore authentic photographs of community gatherings, residential streets,
+          buildings, farmland, and landscapes in Madina France.
         </p>
       </div>
 
