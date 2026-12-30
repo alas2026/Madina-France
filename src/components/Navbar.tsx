@@ -16,7 +16,6 @@ const DESKTOP_LINKS: Array<{ id: PageId; label: string; fullLabel: string }> = [
   { id: 'gallery', label: 'Gallery', fullLabel: 'Gallery' },
   { id: 'education', label: 'Education', fullLabel: 'Education' },
   { id: 'development', label: 'Development', fullLabel: 'Community Development' },
-  { id: 'news', label: 'News', fullLabel: 'News and Updates' },
   { id: 'contact', label: 'Contact', fullLabel: 'Contact Us' },
 ];
 

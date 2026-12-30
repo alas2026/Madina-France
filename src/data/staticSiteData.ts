@@ -1,5 +1,6 @@
 import type { SiteBootstrapData } from '../types/cms';
 import { GOOGLE_MAPS_SHORT_URL } from '../utils/siteLogic';
+import cleanWaterConceptImg from '../assets/images/clean_water_borehole_concept_1798649261667.jpg';
 
 // Authentic community photographs of MADINA FRANCE (Sédhiou Region, Senegal)
 export const HERO_IMG = '/assets/aistudio/1001415160_1bbeca1e.jpg';
@@ -259,8 +260,8 @@ export const STATIC_SITE_DATA: SiteBootstrapData = {
         'Safer drinking water access for village households\nSignificant daily time savings for families\nImproved hygiene and sanitation foundations\nLow ongoing fuel cost through clean solar power',
       partnershipOpportunities:
         'We welcome enquiries from water-focused NGOs, engineering charities, development agencies, charitable foundations, and individual supporters interested in funding feasibility surveys, drilling, or solar pumping equipment.',
-      imageUrl: HERO_IMG,
-      isConceptualImage: false,
+      imageUrl: cleanWaterConceptImg,
+      isConceptualImage: true,
       isFeaturedHighlight: true,
       sortOrder: 1,
       updatedAt: '2026-12-30',

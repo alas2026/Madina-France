@@ -3,7 +3,6 @@ import type { PageId, SiteBootstrapData } from '../types/cms';
 import {
   GOOGLE_MAPS_SHORT_URL,
   GOOGLE_MAPS_VISITOR_URL,
-  formatReadableDate,
 } from '../utils/siteLogic';
 import { SafeImage } from './SafeImage';
 
@@ -59,13 +58,6 @@ const PREVIEW_META: Record<
     summary:
       'No development projects are currently active. Review real community challenges alongside six proposed future initiatives.',
     cta: 'View Development Page',
-  },
-  news: {
-    eyebrow: 'Announcements',
-    title: 'News and Updates',
-    summary:
-      'Official community announcements, verified milestone updates, and future progress reports will be shared here.',
-    cta: 'Open News Page',
   },
   contact: {
     eyebrow: 'Location & Outreach',
@@ -510,59 +502,6 @@ export function NavPreviewPanel({
                   </div>
                 </div>
               </div>
-            ) : page === 'news' ? (
-              siteData.announcements.length > 0 ? (
-                <div className="grid grid-cols-3 gap-5">
-                  {siteData.announcements.slice(0, 3).map((post) => (
-                    <button
-                      key={post.id}
-                      type="button"
-                      onClick={() => go('news')}
-                      className="p-4 bg-[#EFEAE0]/70 border border-[#E4DDD0] text-left hover:border-[#C49A45] transition-colors cursor-pointer"
-                    >
-                      <p className="text-[10px] uppercase tracking-[0.14em] text-[#8B681F] font-semibold">
-                        {formatReadableDate(post.eventDate || post.createdAt)}
-                      </p>
-                      <p className="mt-1 font-serif text-lg font-semibold text-[#143326] line-clamp-2">
-                        {post.title}
-                      </p>
-                      <p className="mt-1 text-xs text-[#4A524C] line-clamp-2">
-                        {post.summary}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-6 bg-[#EFEAE0]/70 border border-[#E4DDD0] flex items-center justify-between gap-6">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold">
-                      Official Updates
-                    </p>
-                    <h4 className="mt-1 font-serif text-xl font-semibold text-[#143326]">
-                      No news items have been published yet
-                    </h4>
-                    <p className="mt-1.5 text-sm text-[#4A524C] max-w-xl">
-                      This page only publishes verified community announcements and real progress updates. No fictional news or dates are displayed.
-                    </p>
-                  </div>
-                  <div className="flex flex-col gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => go('about')}
-                      className="px-4 py-2 bg-[#143326] text-white text-xs font-medium hover:bg-[#1D4635] transition-colors cursor-pointer"
-                    >
-                      Read Village Profile
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => go('contact')}
-                      className="px-4 py-2 border border-[#143326]/30 text-[#143326] text-xs font-medium hover:bg-white/60 transition-colors cursor-pointer"
-                    >
-                      Share an Update
-                    </button>
-                  </div>
-                </div>
-              )
             ) : (
               <div className="grid grid-cols-12 gap-5 items-stretch">
                 <div className="col-span-5 p-5 bg-[#EFEAE0]/80 border border-[#E4DDD0] flex flex-col justify-between">

@@ -13,6 +13,7 @@ import {
 import type { DevelopmentProject, SiteContentSection } from '../types/cms';
 import { SafeImage } from '../components/SafeImage';
 import { EnquiryForm } from '../components/EnquiryForm';
+import cleanWaterConceptImg from '../assets/images/clean_water_borehole_concept_1798649261667.jpg';
 
 interface DevelopmentPageProps {
   siteContent: SiteContentSection[];
@@ -20,7 +21,7 @@ interface DevelopmentPageProps {
 }
 
 const WELL_IMG = '/assets/aistudio/1001415146_37143612.jpg';
-const CLEAN_WATER_IMG = '/assets/aistudio/1001415160_1bbeca1e.jpg';
+const CLEAN_WATER_IMG = cleanWaterConceptImg;
 
 const WATER_FUTURE_NEEDS = [
   'Properly constructed boreholes',
@@ -316,11 +317,11 @@ export function DevelopmentPage({ siteContent, projects }: DevelopmentPageProps)
             <div className="lg:col-span-6 relative min-h-[280px]">
               <SafeImage
                 src={cleanWaterHighlight?.imageUrl || CLEAN_WATER_IMG}
-                alt="Panoramic view of Madina France across green farmland, illustrating the village setting for the proposed Clean Water Initiative"
+                alt="Conceptual illustration of a proposed solar-powered borehole, elevated green water storage tank, solar panel array, and concrete community standpipe kiosk for Madina France"
                 className="w-full h-full object-cover"
               />
               <p className="absolute bottom-3 left-3 right-3 sm:right-auto bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989]">
-                Authentic Village Photo — Proposed borehole infrastructure is not yet built
+                Conceptual Illustration — Proposed borehole infrastructure is not yet built
               </p>
             </div>
           </div>

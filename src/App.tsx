@@ -9,7 +9,6 @@ import { ExploreVillagePage } from './pages/ExploreVillagePage';
 import { GalleryPage } from './pages/GalleryPage';
 import { EducationPage } from './pages/EducationPage';
 import { DevelopmentPage } from './pages/DevelopmentPage';
-import { NewsPage } from './pages/NewsPage';
 import { ContactPage } from './pages/ContactPage';
 
 const PAGE_TITLES: Record<PageId, string> = {
@@ -19,7 +18,6 @@ const PAGE_TITLES: Record<PageId, string> = {
   gallery: 'Photo & Video Gallery | MADINA FRANCE, Senegal',
   education: 'Education – Primary School & Priorities | MADINA FRANCE',
   development: 'Community Development & Clean Water Initiative | MADINA FRANCE',
-  news: 'News and Updates | MADINA FRANCE',
   contact: 'Contact Us | MADINA FRANCE, Sédhiou Region',
 };
 
@@ -30,7 +28,6 @@ const VALID_PAGES = new Set<PageId>([
   'gallery',
   'education',
   'development',
-  'news',
   'contact',
 ]);
 
@@ -129,11 +126,6 @@ export default function App() {
           <DevelopmentPage
             siteContent={data.siteContent}
             projects={data.projects}
-          />
-        ) : activePage === 'news' ? (
-          <NewsPage
-            announcements={data.announcements}
-            onNavigate={navigate}
           />
         ) : (
           <ContactPage settings={data.settings} />

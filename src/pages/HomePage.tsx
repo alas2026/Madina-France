@@ -275,11 +275,17 @@ export function HomePage({
             <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[420px]">
               <SafeImage
                 src={cleanWaterProject.imageUrl || HERO_FALLBACK}
-                alt="Panoramic view across green farmland toward the village of Madina France, Sédhiou Region, Senegal"
+                alt={
+                  cleanWaterProject.isConceptualImage
+                    ? 'Conceptual illustration of a proposed solar-powered borehole, elevated green water storage tank, solar panel array, and concrete community standpipe kiosk in a rural village setting similar to Madina France'
+                    : 'Panoramic view across green farmland toward the village of Madina France, Sédhiou Region, Senegal'
+                }
                 className="w-full h-full object-cover"
               />
-              <div className="absolute bottom-3 left-3 bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989] tracking-wide">
-                Madina France — Proposed Project Area
+              <div className="absolute bottom-3 left-3 right-3 sm:right-auto bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989] tracking-wide">
+                {cleanWaterProject.isConceptualImage
+                  ? 'Conceptual Illustration — Proposed Project (Not Yet Built)'
+                  : 'Madina France — Proposed Project Area'}
               </div>
             </div>
 

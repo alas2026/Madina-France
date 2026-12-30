@@ -107,5 +107,4 @@ export type PageId =
   | 'gallery'
   | 'education'
   | 'development'
-  | 'news'
   | 'contact';

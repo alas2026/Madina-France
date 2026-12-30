@@ -18,7 +18,6 @@ const FOOTER_LINKS: Array<{ id: PageId; label: string }> = [
   { id: 'gallery', label: 'Gallery' },
   { id: 'education', label: 'Education' },
   { id: 'development', label: 'Community Development' },
-  { id: 'news', label: 'News and Updates' },
   { id: 'contact', label: 'Contact Us' },
 ];
 
