@@ -20,7 +20,7 @@ interface HomePageProps {
   onNavigate: (page: PageId) => void;
 }
 
-const HERO_FALLBACK = '/assets/aistudio/1001415160_1bbeca1e.jpg';
+const HERO_FALLBACK = '/assets/aistudio/1001415142_e66df0d1.jpg';
 const COMMUNITY_IMG = '/assets/aistudio/1001415140_0538e2d7.jpg';
 const STREET_IMG = '/assets/aistudio/1001415179_39d6ec0e.jpg';
 const BUILDING_IMG = '/assets/aistudio/1001415143_6e008e8f.jpg';
@@ -113,7 +113,7 @@ export function HomePage({
           alt={
             heroIsConceptual
               ? 'Conceptual landscape illustration representing rural surroundings in the Sédhiou Region of Senegal'
-              : 'Photograph of Madina France, Sédhiou Region, Senegal'
+              : 'Elevated view of village homes, tall green trees, and a rain-dampened sandy lane in Madina France, Sédhiou Region, Senegal'
           }
           className="absolute inset-0 w-full h-full object-cover object-center"
         />

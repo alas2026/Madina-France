@@ -93,7 +93,7 @@ export default function App() {
         </div>
       ) : null}
 
-      <Navbar activePage={activePage} onNavigate={navigate} />
+      <Navbar activePage={activePage} siteData={data} onNavigate={navigate} />
 
       <main className="flex-1">
         {activePage === 'home' ? (
