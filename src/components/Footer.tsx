@@ -1,5 +1,7 @@
 import { ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
 import type { PageId, PublicSiteSettings } from '../types/cms';
+import { useLanguage } from '../i18n/LanguageContext';
+import { NAV_LINKS_BY_LANG, UI_COPY } from '../i18n/ui';
 import {
   GOOGLE_MAPS_SHORT_URL,
   GOOGLE_MAPS_VISITOR_URL,
@@ -11,17 +13,10 @@ interface FooterProps {
   onNavigate: (page: PageId) => void;
 }
 
-const FOOTER_LINKS: Array<{ id: PageId; label: string }> = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About Madina France' },
-  { id: 'explore', label: 'Explore Our Village' },
-  { id: 'gallery', label: 'Gallery' },
-  { id: 'education', label: 'Education' },
-  { id: 'development', label: 'Community Development' },
-  { id: 'contact', label: 'Contact Us' },
-];
-
 export function Footer({ settings, onNavigate }: FooterProps) {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
+  const links = NAV_LINKS_BY_LANG[lang];
   const mapsUrl = settings?.googleMapsUrl || GOOGLE_MAPS_SHORT_URL;
   const phoneInfo = resolvePublicContactPhone({
     publicPhone: settings?.publicPhone || '',
@@ -37,18 +32,22 @@ export function Footer({ settings, onNavigate }: FooterProps) {
               MADINA FRANCE
             </h2>
             <p className="text-sm text-[#D7D2C6] tracking-wide">
-              {settings?.heroSlogan || 'Our Village. Our Heritage. Our Future.'}
+              {settings?.heroSlogan ||
+                (lang === 'fr'
+                  ? 'Notre Village. Notre Patrimoine. Notre Avenir.'
+                  : 'Our Village. Our Heritage. Our Future.')}
             </p>
             <p className="text-sm leading-relaxed text-[#CFC9BC] max-w-md">
-              {settings?.footerBio ||
-                'Connecting Madina France in the Sédhiou Region of Senegal to the world through community identity, local heritage, verified information and sustainable development.'}
+              {settings?.footerBio}
             </p>
           </div>
 
           <div className="md:col-span-4 space-y-4">
-            <h3 className="font-serif text-lg font-medium text-[#E5C989]">Explore</h3>
+            <h3 className="font-serif text-lg font-medium text-[#E5C989]">
+              {copy.footerExplore}
+            </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
-              {FOOTER_LINKS.map((link) => (
+              {links.map((link) => (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
@@ -58,7 +57,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
                     }}
                     className="text-[#DCD6C8] hover:text-[#E5C989] transition-colors"
                   >
-                    {link.label}
+                    {link.fullLabel}
                   </a>
                 </li>
               ))}
@@ -67,12 +66,16 @@ export function Footer({ settings, onNavigate }: FooterProps) {
 
           <div className="md:col-span-3 space-y-4">
             <h3 className="font-serif text-lg font-medium text-[#E5C989]">
-              Location & Contact
+              {copy.footerLocationContact}
             </h3>
             <div className="space-y-3 text-sm text-[#DCD6C8]">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C49A45] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>MADINA FRANCE, {settings?.addressLabel || 'Sédhiou Region, Senegal'}</span>
+                <span>
+                  MADINA FRANCE,{' '}
+                  {settings?.addressLabel ||
+                    (lang === 'fr' ? 'Région de Sédhiou, Sénégal' : 'Sédhiou Region, Senegal')}
+                </span>
               </p>
 
               <div className="flex flex-col items-start gap-2">
@@ -82,7 +85,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#E5C989] hover:text-white underline underline-offset-4 transition-colors"
                 >
-                  Open on Google Maps
+                  {copy.openInGoogleMaps}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
                 <a
@@ -91,7 +94,7 @@ export function Footer({ settings, onNavigate }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[#DCD6C8] hover:text-[#E5C989] underline underline-offset-4 transition-colors"
                 >
-                  Visitor Satellite Map
+                  {copy.visitorSatelliteMap}
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
@@ -108,13 +111,13 @@ export function Footer({ settings, onNavigate }: FooterProps) {
                 </p>
               ) : (
                 <p className="text-xs text-[#B9B3A5]">
-                  Reach the community team through our{' '}
+                  {copy.footerReachPrefix}{' '}
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
                     className="underline hover:text-[#E5C989]"
                   >
-                    Contact page
+                    {copy.footerContactLink}
                   </button>
                   .
                 </p>
@@ -132,10 +135,12 @@ export function Footer({ settings, onNavigate }: FooterProps) {
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#B9B3A5]">
           <p>
-            © {new Date().getFullYear()} MADINA FRANCE. All rights reserved.
+            © {new Date().getFullYear()} MADINA FRANCE. {copy.footerRights}
           </p>
           <p className="text-[#CFC9BC]">
-            Our Village. Our Heritage. Our Future.
+            {lang === 'fr'
+              ? 'Notre Village. Notre Patrimoine. Notre Avenir.'
+              : 'Our Village. Our Heritage. Our Future.'}
           </p>
         </div>
       </div>

@@ -1,5 +1,7 @@
 import { ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import type { PageId, SiteContentSection } from '../types/cms';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_COPY } from '../i18n/ui';
 import { SafeImage } from '../components/SafeImage';
 
 interface AboutPageProps {
@@ -20,6 +22,10 @@ const ABOUT_KEYS = [
 ];
 
 export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
+  const a = copy.about;
+
   const orderedSections = ABOUT_KEYS.map((key) =>
     siteContent.find((s) => s.sectionKey === key)
   ).filter((s): s is SiteContentSection => Boolean(s));
@@ -29,15 +35,15 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center pb-14 border-b border-[#E4DDD0]">
         <div className="lg:col-span-7">
           <p className="text-xs tracking-[0.16em] uppercase text-[#8B681F] font-medium">
-            About Madina France
+            {a.eyebrow}
           </p>
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#143326] leading-tight">
-            Our Village. Our Heritage. Our Future.
+            {lang === 'fr'
+              ? 'Notre Village. Notre Patrimoine. Notre Avenir.'
+              : 'Our Village. Our Heritage. Our Future.'}
           </h1>
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#3B423D] max-w-2xl">
-            This profile presents verified facts about Madina France alongside clearly
-            marked sections where community history, population figures, leadership, and
-            cultural details await formal confirmation.
+            {a.desc}
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button
@@ -45,7 +51,7 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
               onClick={() => onNavigate('explore')}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#143326] text-[#F8F5EE] text-sm font-medium hover:bg-[#1D4635] transition-colors cursor-pointer"
             >
-              Explore Our Village
+              {copy.exploreOurVillage}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
@@ -55,13 +61,11 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
           <div className="aspect-[16/10] bg-[#143326] border border-[#E4DDD0] overflow-hidden">
             <SafeImage
               src={HERITAGE_IMG}
-              alt="Sunlit sandy street, painted compound wall, and shade tree in Madina France, Sédhiou Region, Senegal"
+              alt={a.photoCaption}
               className="w-full h-full object-cover"
             />
           </div>
-          <p className="mt-2.5 text-xs italic text-[#5A615C]">
-            Authentic photograph of a village street in Madina France, Sédhiou Region.
-          </p>
+          <p className="mt-2.5 text-xs italic text-[#5A615C]">{a.photoCaption}</p>
         </div>
       </div>
 
@@ -69,7 +73,7 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
       <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
         <aside className="lg:col-span-3 lg:sticky lg:top-24 lg:self-start">
           <p className="text-xs tracking-[0.14em] uppercase text-[#5A615C] font-medium mb-4">
-            Sections
+            {a.sections}
           </p>
           <ul className="space-y-2.5 text-sm border-t border-[#E4DDD0] pt-4">
             {orderedSections.map((section, idx) => (
@@ -97,19 +101,19 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
             >
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#5A615C]">
                 <span className="font-medium text-[#8B681F] tabular-nums">
-                  0{idx + 1}. {section.subtitle || 'Community Record'}
+                  0{idx + 1}. {section.subtitle}
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1">
                   {section.isVerified ? (
                     <>
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#1D4635]" aria-hidden="true" />
-                      Verified Statement
+                      {a.verifiedStatement}
                     </>
                   ) : (
                     <>
                       <Clock className="w-3.5 h-3.5 text-[#8B681F]" aria-hidden="true" />
-                      Awaiting Verified Community Records
+                      {a.awaitingRecords}
                     </>
                   )}
                 </span>
@@ -130,12 +134,10 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
       <div className="mt-14 bg-[#EFEAE0] border border-[#E4DDD0] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
         <div className="max-w-2xl">
           <h3 className="font-serif text-2xl font-semibold text-[#143326]">
-            Commitment to Verified Information
+            {a.integrityTitle}
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-[#4A524C]">
-            We intentionally do not invent population counts, founding legends, village
-            leaders, completed projects, or unverified traditions. Every section above
-            will be updated as confirmed records are gathered by the community.
+            {a.integrityBody}
           </p>
         </div>
         <button
@@ -143,7 +145,7 @@ export function AboutPage({ siteContent, onNavigate }: AboutPageProps) {
           onClick={() => onNavigate('contact')}
           className="px-5 py-3 bg-[#143326] text-[#F8F5EE] text-sm font-medium whitespace-nowrap shrink-0 hover:bg-[#1D4635] transition-colors cursor-pointer"
         >
-          Share Verified Info
+          {a.shareVerified}
         </button>
       </div>
     </div>

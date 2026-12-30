@@ -1,6 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { PageId } from './types/cms';
 import { STATIC_SITE_DATA } from './data/staticSiteData';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { getLocalizedSiteData } from './i18n/siteDataFr';
+import { PAGE_TITLES_BY_LANG } from './i18n/ui';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
@@ -10,16 +13,6 @@ import { GalleryPage } from './pages/GalleryPage';
 import { EducationPage } from './pages/EducationPage';
 import { DevelopmentPage } from './pages/DevelopmentPage';
 import { ContactPage } from './pages/ContactPage';
-
-const PAGE_TITLES: Record<PageId, string> = {
-  home: 'MADINA FRANCE – Official Community Website, Sédhiou, Senegal',
-  about: 'About Madina France – Heritage, Identity & Vision | Sédhiou, Senegal',
-  explore: 'Explore Our Village – Surroundings & Google Maps | MADINA FRANCE',
-  gallery: 'Photo & Video Gallery | MADINA FRANCE, Senegal',
-  education: 'Education – Primary School & Priorities | MADINA FRANCE',
-  development: 'Community Development & Clean Water Initiative | MADINA FRANCE',
-  contact: 'Contact Us | MADINA FRANCE, Sédhiou Region',
-};
 
 const VALID_PAGES = new Set<PageId>([
   'home',
@@ -39,11 +32,12 @@ function resolveInitialPage(): PageId {
   return 'home';
 }
 
-export default function App() {
+function AppContent() {
+  const { lang } = useLanguage();
   const [activePage, setActivePage] = useState<PageId>(resolveInitialPage);
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
-  const data = STATIC_SITE_DATA;
+  const data = useMemo(() => getLocalizedSiteData(STATIC_SITE_DATA, lang), [lang]);
 
   useEffect(() => {
     const onQuotaExceeded = () => setMapsQuotaExceeded(true);
@@ -60,8 +54,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[activePage];
-  }, [activePage]);
+    document.title = PAGE_TITLES_BY_LANG[lang][activePage];
+  }, [activePage, lang]);
 
   const navigate = (page: PageId) => {
     setActivePage(page);
@@ -134,5 +128,13 @@ export default function App() {
 
       <Footer settings={data.settings} onNavigate={navigate} />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
   );
 }

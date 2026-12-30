@@ -6,6 +6,8 @@ import {
   formatReadableDate,
   prioritizeAuthenticMedia,
 } from '../utils/siteLogic';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_COPY } from '../i18n/ui';
 import { SafeImage } from '../components/SafeImage';
 import { Lightbox } from '../components/Lightbox';
 
@@ -15,6 +17,10 @@ interface GalleryPageProps {
 }
 
 export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
+  const g = copy.gallery;
+
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [mediaType, setMediaType] = useState<'all' | 'photo' | 'video'>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -35,22 +41,19 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
       <div className="max-w-2xl pb-10 border-b border-[#E4DDD0]">
         <p className="text-xs tracking-[0.16em] uppercase text-[#8B681F] font-medium">
-          Photo & Video Archive
+          {g.eyebrow}
         </p>
         <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#143326] leading-tight">
-          Madina France Gallery
+          {g.heading}
         </h1>
-        <p className="mt-4 text-base text-[#3B423D] leading-relaxed">
-          Explore authentic photographs of community gatherings, residential streets,
-          buildings, farmland, and landscapes in Madina France.
-        </p>
+        <p className="mt-4 text-base text-[#3B423D] leading-relaxed">{g.desc}</p>
       </div>
 
       {/* Filters */}
       <div className="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[#E4DDD0]">
         <div
           role="tablist"
-          aria-label="Gallery categories"
+          aria-label={g.heading}
           className="flex flex-wrap gap-2"
         >
           <button
@@ -64,7 +67,7 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
                 : 'bg-white text-[#4A524C] border-[#D7CFC0] hover:border-[#143326]'
             }`}
           >
-            All Categories
+            {g.allCategories}
           </button>
           {categories.map((cat) => (
             <button
@@ -90,13 +93,13 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
               key={type}
               type="button"
               onClick={() => setMediaType(type)}
-              className={`px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                 mediaType === type
                   ? 'bg-white text-[#143326] shadow-xs'
                   : 'text-[#5A615C] hover:text-[#143326]'
               }`}
             >
-              {type === 'all' ? 'All Media' : `${type}s`}
+              {type === 'all' ? g.allMedia : type === 'photo' ? g.photos : g.videos}
             </button>
           ))}
         </div>
@@ -106,13 +109,10 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
       {filteredItems.length === 0 ? (
         <div className="my-14 p-14 bg-white border border-[#E4DDD0] text-center">
           <p className="font-serif text-3xl text-[#143326]">
-            {mediaType === 'video'
-              ? 'No videos have been published yet.'
-              : 'No items found in this category.'}
+            {mediaType === 'video' ? g.noVideos : g.noItems}
           </p>
           <p className="mt-2 text-sm text-[#5A615C] max-w-md mx-auto">
-            Authentic photographs and videos of Madina France will be added here as the
-            community archive grows.
+            {g.emptyDesc}
           </p>
         </div>
       ) : (
@@ -125,13 +125,13 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                aria-label={`Open ${item.title}`}
+                aria-label={item.title}
                 className="relative aspect-[4/3] overflow-hidden bg-[#143326] cursor-pointer text-left"
               >
                 {item.mediaType === 'video' ? (
                   <div className="w-full h-full flex flex-col items-center justify-center bg-[#143326] text-[#F8F5EE] p-6 text-center">
                     <Film className="w-8 h-8 text-[#C49A45] mb-2" aria-hidden="true" />
-                    <span className="text-xs tracking-wide uppercase">Play Video</span>
+                    <span className="text-xs tracking-wide uppercase">{g.playVideo}</span>
                   </div>
                 ) : (
                   <SafeImage
@@ -149,7 +149,11 @@ export function GalleryPage({ categories, mediaItems }: GalleryPageProps) {
                 <p className="text-xs text-[#8B681F]">
                   {categoryNames[item.categorySlug] || item.categorySlug}
                   <span aria-hidden="true"> · </span>
-                  {item.isConceptual ? 'Conceptual Illustration' : item.mediaType === 'video' ? 'Uploaded Video' : 'Authentic Photo'}
+                  {item.isConceptual
+                    ? copy.explore.conceptualIllustration
+                    : item.mediaType === 'video'
+                      ? g.uploadedVideo
+                      : copy.explore.authenticPhoto}
                   {item.capturedDate ? (
                     <>
                       <span aria-hidden="true"> · </span>

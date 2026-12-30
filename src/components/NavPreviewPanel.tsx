@@ -1,5 +1,7 @@
 import { ArrowRight, ExternalLink, MapPin } from 'lucide-react';
 import type { PageId, SiteBootstrapData } from '../types/cms';
+import { useLanguage } from '../i18n/LanguageContext';
+import { PREVIEW_META_BY_LANG, UI_COPY } from '../i18n/ui';
 import {
   GOOGLE_MAPS_SHORT_URL,
   GOOGLE_MAPS_VISITOR_URL,
@@ -13,73 +15,26 @@ interface NavPreviewPanelProps {
   onClose: () => void;
 }
 
-const PREVIEW_META: Record<
-  PageId,
-  { eyebrow: string; title: string; summary: string; cta: string }
-> = {
-  home: {
-    eyebrow: 'Official Portal',
-    title: 'Home',
-    summary:
-      'Welcome to Madina France in the Sédhiou Region of Senegal — village overview, four core pillars, clean water spotlight, and Google Maps.',
-    cta: 'Go to Homepage',
-  },
-  about: {
-    eyebrow: 'Village Profile',
-    title: 'About Madina France',
-    summary:
-      'Verified community introduction, geographic setting, local environment, and vision for the future. Unconfirmed records remain clearly marked.',
-    cta: 'Open About Page',
-  },
-  explore: {
-    eyebrow: 'Interactive Exploration',
-    title: 'Explore Our Village',
-    summary:
-      'Authentic photographs of homes, lanes, surroundings, and farmland alongside our verified Google Maps reference.',
-    cta: 'Explore the Village',
-  },
-  gallery: {
-    eyebrow: 'Authentic Archive',
-    title: 'Photo Gallery',
-    summary:
-      'Browse village life, landscapes, community gatherings, facilities, and agricultural scenes across curated categories.',
-    cta: 'Open Full Gallery',
-  },
-  education: {
-    eyebrow: 'Primary School',
-    title: 'Education',
-    summary:
-      'Information about the primary school serving Madina France and practical areas where future educational support can help learners.',
-    cta: 'View Education Page',
-  },
-  development: {
-    eyebrow: 'Honest Assessment',
-    title: 'Community Development',
-    summary:
-      'No development projects are currently active. Review real community challenges alongside six proposed future initiatives.',
-    cta: 'View Development Page',
-  },
-  contact: {
-    eyebrow: 'Location & Outreach',
-    title: 'Contact Us',
-    summary:
-      'Verified location links in the Sédhiou Region of Senegal and a message preparer to reach out about heritage or future partnerships.',
-    cta: 'Open Contact Page',
-  },
-};
-
 export function NavPreviewPanel({
   page,
   siteData,
   onNavigate,
   onClose,
 }: NavPreviewPanelProps) {
-  const meta = PREVIEW_META[page];
+  const { lang } = useLanguage();
+  const meta = PREVIEW_META_BY_LANG[lang][page];
+  const copy = UI_COPY[lang];
+  const pv = copy.preview;
+
   const mapsUrl = siteData.settings?.googleMapsUrl || GOOGLE_MAPS_SHORT_URL;
   const heroSlogan =
-    siteData.settings?.heroSlogan || 'Our Village. Our Heritage. Our Future.';
+    siteData.settings?.heroSlogan ||
+    (lang === 'fr'
+      ? 'Notre Village. Notre Patrimoine. Notre Avenir.'
+      : 'Our Village. Our Heritage. Our Future.');
   const addressLabel =
-    siteData.settings?.addressLabel || 'Sédhiou Region, Senegal';
+    siteData.settings?.addressLabel ||
+    (lang === 'fr' ? 'Région de Sédhiou, Sénégal' : 'Sédhiou Region, Senegal');
 
   const go = (target: PageId) => {
     onClose();
@@ -176,7 +131,7 @@ export function NavPreviewPanel({
                     />
                     <div className="absolute bottom-3 left-4 right-4">
                       <p className="text-[10px] uppercase tracking-[0.18em] text-[#F0D99B] font-medium">
-                        Sédhiou Region, Senegal
+                        {addressLabel}
                       </p>
                       <p className="font-serif text-xl text-white font-semibold tracking-[0.03em]">
                         MADINA FRANCE
@@ -195,13 +150,13 @@ export function NavPreviewPanel({
                     className="p-4 bg-[#EFEAE0]/70 hover:bg-[#EFEAE0] border border-[#E4DDD0] text-left transition-colors cursor-pointer"
                   >
                     <p className="text-[10px] uppercase tracking-[0.14em] text-[#8B681F] font-semibold">
-                      01 · Identity
+                      {pv.identity}
                     </p>
                     <p className="mt-1 font-serif text-lg font-semibold text-[#143326]">
-                      Our Community
+                      {copy.pillars.communityTitle}
                     </p>
                     <p className="mt-1 text-xs text-[#4A524C] leading-snug">
-                      Geographic setting, heritage placeholders, and vision.
+                      {pv.communitySub}
                     </p>
                   </button>
                   <button
@@ -210,13 +165,13 @@ export function NavPreviewPanel({
                     className="p-4 bg-[#EFEAE0]/70 hover:bg-[#EFEAE0] border border-[#E4DDD0] text-left transition-colors cursor-pointer"
                   >
                     <p className="text-[10px] uppercase tracking-[0.14em] text-[#8B681F] font-semibold">
-                      02 · Archive
+                      {pv.archive}
                     </p>
                     <p className="mt-1 font-serif text-lg font-semibold text-[#143326]">
-                      Village Gallery
+                      {copy.pillars.galleryTitle}
                     </p>
                     <p className="mt-1 text-xs text-[#4A524C] leading-snug">
-                      {siteData.mediaItems.length} authentic photographs of Madina France.
+                      {pv.authenticPhotosCount(siteData.mediaItems.length)}
                     </p>
                   </button>
                   <button
@@ -225,13 +180,13 @@ export function NavPreviewPanel({
                     className="p-4 bg-[#EFEAE0]/70 hover:bg-[#EFEAE0] border border-[#E4DDD0] text-left transition-colors cursor-pointer"
                   >
                     <p className="text-[10px] uppercase tracking-[0.14em] text-[#8B681F] font-semibold">
-                      03 · Proposed Project
+                      {pv.proposedProject}
                     </p>
                     <p className="mt-1 font-serif text-lg font-semibold text-[#143326]">
-                      Clean Water Initiative
+                      {lang === 'fr' ? 'Initiative Eau Potable' : 'Clean Water Initiative'}
                     </p>
                     <p className="mt-1 text-xs text-[#4A524C] leading-snug">
-                      Solar borehole proposal; no active projects currently.
+                      {pv.waterSub}
                     </p>
                   </button>
                   <a
@@ -242,10 +197,10 @@ export function NavPreviewPanel({
                   >
                     <p className="text-[10px] uppercase tracking-[0.14em] text-[#F0D99B] font-semibold flex items-center gap-1">
                       <MapPin className="w-3 h-3" aria-hidden="true" />
-                      Google Maps
+                      {pv.googleMaps}
                     </p>
                     <p className="mt-1 font-serif text-lg font-semibold text-white">
-                      Get Directions
+                      {copy.getDirections}
                     </p>
                     <p className="mt-1 text-xs text-[#E4DDD0] leading-snug flex items-center gap-1">
                       MADINA FRANCE, Senegal
@@ -269,7 +224,7 @@ export function NavPreviewPanel({
                           {sec.title}
                         </span>
                         <span className="text-[10px] uppercase tracking-[0.1em] text-[#6B726D] shrink-0">
-                          {sec.isVerified ? 'Verified' : 'Pending'}
+                          {sec.isVerified ? copy.verified : copy.pending}
                         </span>
                       </div>
                       <p className="mt-0.5 text-xs text-[#5A615C] truncate">
@@ -333,14 +288,12 @@ export function NavPreviewPanel({
                 <div className="col-span-4 p-4 bg-[#EFEAE0]/80 border border-[#E4DDD0] flex flex-col justify-between">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold">
-                      Google Maps Reference
+                      {copy.officialLocationRef}
                     </p>
                     <p className="mt-1 font-serif text-lg font-semibold text-[#143326]">
                       MADINA FRANCE
                     </p>
-                    <p className="text-xs text-[#4A524C]">
-                      {addressLabel}
-                    </p>
+                    <p className="text-xs text-[#4A524C]">{addressLabel}</p>
                   </div>
                   <div className="mt-4 flex flex-col gap-2">
                     <a
@@ -349,7 +302,7 @@ export function NavPreviewPanel({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-between px-3 py-2 bg-[#143326] text-white text-xs font-medium hover:bg-[#1D4635] transition-colors"
                     >
-                      Get Directions
+                      {copy.getDirections}
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                     <a
@@ -358,7 +311,7 @@ export function NavPreviewPanel({
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-between px-3 py-2 border border-[#143326]/30 text-[#143326] text-xs font-medium hover:bg-white/60 transition-colors"
                     >
-                      Visitor Satellite Map
+                      {copy.visitorSatelliteMap}
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -390,7 +343,7 @@ export function NavPreviewPanel({
 
                 <div className="col-span-4 border-l border-[#E4DDD0] pl-5">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold mb-2">
-                    {siteData.mediaItems.length} Authentic Photos
+                    {pv.authenticPhotosCount(siteData.mediaItems.length)}
                   </p>
                   <div className="grid grid-cols-1 gap-1.5">
                     {categoryCounts.map((cat) => (
@@ -413,26 +366,26 @@ export function NavPreviewPanel({
               <div className="grid grid-cols-12 gap-6 items-start">
                 <div className="col-span-7 space-y-3">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold">
-                    {educationOverview?.subtitle || 'Existing Community Facility'}
+                    {educationOverview?.subtitle || copy.education.eyebrow}
                   </p>
                   <h4 className="font-serif text-xl font-semibold text-[#143326]">
-                    {educationOverview?.title || 'Primary Education in Madina France'}
+                    {educationOverview?.title}
                   </h4>
                   <p className="text-sm text-[#4A524C] leading-relaxed">
                     {educationOverview?.body}
                   </p>
                   <div className="pt-2 grid grid-cols-3 gap-3 border-t border-[#E4DDD0]">
                     <div>
-                      <p className="text-xs font-semibold text-[#143326]">Classrooms</p>
-                      <p className="text-[11px] text-[#5A615C]">Upkeep & weatherproofing</p>
+                      <p className="text-xs font-semibold text-[#143326]">{pv.eduClassrooms}</p>
+                      <p className="text-[11px] text-[#5A615C]">{pv.eduClassroomsSub}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-[#143326]">Furniture</p>
-                      <p className="text-[11px] text-[#5A615C]">Durable desks & benches</p>
+                      <p className="text-xs font-semibold text-[#143326]">{pv.eduFurniture}</p>
+                      <p className="text-[11px] text-[#5A615C]">{pv.eduFurnitureSub}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-[#143326]">Materials</p>
-                      <p className="text-[11px] text-[#5A615C]">Books & learning supplies</p>
+                      <p className="text-xs font-semibold text-[#143326]">{pv.eduMaterials}</p>
+                      <p className="text-[11px] text-[#5A615C]">{pv.eduMaterialsSub}</p>
                     </div>
                   </div>
                 </div>
@@ -460,7 +413,7 @@ export function NavPreviewPanel({
               <div className="grid grid-cols-12 gap-6 items-start">
                 <div className="col-span-5 pr-5 border-r border-[#E4DDD0]">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold mb-2">
-                    Current Community Situation
+                    {pv.currentSituation}
                   </p>
                   <div className="space-y-2">
                     {devSituations.map((item) => (
@@ -481,7 +434,7 @@ export function NavPreviewPanel({
 
                 <div className="col-span-7">
                   <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold mb-2">
-                    Proposed Projects ({siteData.projects.length}) · None Currently Active
+                    {pv.proposedProjectsHeader(siteData.projects.length)}
                   </p>
                   <div className="grid grid-cols-2 gap-x-5 gap-y-2">
                     {siteData.projects.map((project) => (
@@ -495,7 +448,7 @@ export function NavPreviewPanel({
                           {project.title}
                         </p>
                         <p className="text-[10px] uppercase tracking-[0.1em] text-[#6B726D] mt-0.5">
-                          {project.category} · {project.status}
+                          {project.category} · {copy.development.proposedProjectBadge}
                         </p>
                       </button>
                     ))}
@@ -507,14 +460,12 @@ export function NavPreviewPanel({
                 <div className="col-span-5 p-5 bg-[#EFEAE0]/80 border border-[#E4DDD0] flex flex-col justify-between">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold">
-                      Village Location
+                      {pv.villageLocation}
                     </p>
                     <h4 className="mt-1 font-serif text-xl font-semibold text-[#143326]">
                       MADINA FRANCE
                     </h4>
-                    <p className="text-sm text-[#4A524C]">
-                      {addressLabel}
-                    </p>
+                    <p className="text-sm text-[#4A524C]">{addressLabel}</p>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <a
@@ -523,7 +474,7 @@ export function NavPreviewPanel({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#143326] text-white text-xs font-medium hover:bg-[#1D4635] transition-colors"
                     >
-                      Get Directions
+                      {copy.getDirections}
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                     <a
@@ -532,7 +483,7 @@ export function NavPreviewPanel({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#143326]/30 text-[#143326] text-xs font-medium hover:bg-white/60 transition-colors"
                     >
-                      Visitor Satellite Map
+                      {copy.visitorSatelliteMap}
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -541,13 +492,13 @@ export function NavPreviewPanel({
                 <div className="col-span-7 p-5 border border-[#E4DDD0] bg-white/60 flex flex-col justify-between">
                   <div>
                     <p className="text-[10px] uppercase tracking-[0.16em] text-[#8B681F] font-semibold">
-                      Community Enquiries
+                      {pv.communityEnquiries}
                     </p>
                     <h4 className="mt-1 font-serif text-xl font-semibold text-[#143326]">
-                      Prepare an Enquiry Message
+                      {pv.prepareEnquiryTitle}
                     </h4>
                     <p className="mt-1.5 text-sm text-[#4A524C] leading-relaxed">
-                      Because this is a static community website, the Contact page includes a validated message preparer so you can compose and copy enquiries about verified information, heritage records, education, or development partnerships.
+                      {pv.prepareEnquiryDesc}
                     </p>
                   </div>
                   <button
@@ -555,7 +506,7 @@ export function NavPreviewPanel({
                     onClick={() => go('contact')}
                     className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#143326] hover:text-[#8B681F] transition-colors cursor-pointer self-start"
                   >
-                    Open Enquiry Form
+                    {pv.openEnquiryForm}
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>

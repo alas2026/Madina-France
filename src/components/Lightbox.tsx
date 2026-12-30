@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight, MapPin, Calendar } from 'lucide-react';
 import type { MediaItem } from '../types/cms';
 import { formatReadableDate } from '../utils/siteLogic';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_COPY } from '../i18n/ui';
 
 interface LightboxProps {
   items: MediaItem[];
@@ -18,6 +20,8 @@ export function Lightbox({
   onClose,
   onChangeIndex,
 }: LightboxProps) {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
   const item = items[activeIndex];
 
   useEffect(() => {
@@ -54,7 +58,9 @@ export function Lightbox({
             <p className="text-xs text-[#5A615C] truncate">
               {categoryNames[item.categorySlug] || item.categorySlug}
               <span aria-hidden="true"> · </span>
-              {item.isConceptual ? 'Conceptual Illustration' : 'Authentic Village Media'}
+              {item.isConceptual
+                ? copy.explore.conceptualIllustration
+                : copy.explore.authenticPhoto}
               {item.capturedDate ? (
                 <>
                   <span aria-hidden="true"> · </span>
@@ -66,7 +72,7 @@ export function Lightbox({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close media viewer"
+            aria-label={copy.gallery.closeViewer}
             className="p-2 text-[#1F2420] hover:bg-[#EFEAE0] transition-colors shrink-0"
           >
             <X className="w-5 h-5" />
@@ -94,7 +100,7 @@ export function Lightbox({
             <>
               <button
                 type="button"
-                aria-label="Previous item"
+                aria-label={copy.gallery.prevItem}
                 onClick={() => onChangeIndex((activeIndex - 1 + items.length) % items.length)}
                 className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#143326] flex items-center justify-center transition-colors shadow"
               >
@@ -102,7 +108,7 @@ export function Lightbox({
               </button>
               <button
                 type="button"
-                aria-label="Next item"
+                aria-label={copy.gallery.nextItem}
                 onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 hover:bg-white text-[#143326] flex items-center justify-center transition-colors shadow"
               >
@@ -133,7 +139,7 @@ export function Lightbox({
               </span>
             ) : null}
             <span className="tabular-nums">
-              Item {activeIndex + 1} of {items.length}
+              {copy.gallery.itemCounter(activeIndex + 1, items.length)}
             </span>
           </div>
         </div>

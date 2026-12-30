@@ -8,6 +8,8 @@ import type {
   VillageLandmark,
 } from '../types/cms';
 import { GOOGLE_MAPS_SHORT_URL } from '../utils/siteLogic';
+import { useLanguage } from '../i18n/LanguageContext';
+import { UI_COPY } from '../i18n/ui';
 import { SafeImage } from '../components/SafeImage';
 import { GoogleMapSection } from '../components/GoogleMapSection';
 
@@ -34,6 +36,9 @@ export function HomePage({
   landmarks,
   onNavigate,
 }: HomePageProps) {
+  const { lang } = useLanguage();
+  const copy = UI_COPY[lang];
+
   const heroMedia =
     mediaItems.find((m) => m.isFeaturedHero && m.mediaType === 'photo') ||
     mediaItems.find((m) => !m.isConceptual && m.mediaType === 'photo') ||
@@ -62,45 +67,42 @@ export function HomePage({
   }> = [
     {
       index: '01',
-      title: 'Our Community',
-      description:
-        'Learn about Madina France, its geographic setting in Sédhiou, community identity, and shared vision for sustainable progress.',
+      title: copy.pillars.communityTitle,
+      description: copy.pillars.communityDesc,
       image: COMMUNITY_IMG,
-      imageLabel: 'Community gathering photo',
+      imageLabel: copy.pillars.communityLabel,
       page: 'about',
-      cta: 'About Madina France',
+      cta: copy.pillars.communityCta,
     },
     {
       index: '02',
-      title: 'Village Gallery',
-      description:
-        authenticPhotoCount > 0
-          ? `Browse ${authenticPhotoCount} authentic photographs of village life, homes, pathways, farmland, and gatherings.`
-          : 'A dedicated home for authentic photographs and videos of village life, homes, pathways, and surroundings.',
-      image: firstAuthenticPhoto?.mediaUrl === HERO_FALLBACK ? STREET_IMG : (firstAuthenticPhoto?.mediaUrl || STREET_IMG),
-      imageLabel: 'Authentic village photo',
+      title: copy.pillars.galleryTitle,
+      description: copy.pillars.galleryDesc(authenticPhotoCount),
+      image:
+        firstAuthenticPhoto?.mediaUrl === HERO_FALLBACK
+          ? STREET_IMG
+          : firstAuthenticPhoto?.mediaUrl || STREET_IMG,
+      imageLabel: copy.pillars.galleryLabel,
       page: 'gallery',
-      cta: 'Open Gallery',
+      cta: copy.pillars.galleryCta,
     },
     {
       index: '03',
-      title: 'Education',
-      description:
-        'Supporting the primary school serving Madina France through classroom improvements, furniture, books, and learning materials.',
+      title: copy.pillars.eduTitle,
+      description: copy.pillars.eduDesc,
       image: BUILDING_IMG,
-      imageLabel: 'Village surroundings photo',
+      imageLabel: copy.pillars.eduLabel,
       page: 'education',
-      cta: 'Explore Education',
+      cta: copy.pillars.eduCta,
     },
     {
       index: '04',
-      title: 'Community Development',
-      description:
-        'Honest overview of current water, infrastructure, healthcare, and livelihood challenges alongside six proposed initiatives.',
+      title: copy.pillars.devTitle,
+      description: copy.pillars.devDesc,
       image: ROOFS_IMG,
-      imageLabel: 'Proposed priorities context',
+      imageLabel: copy.pillars.devLabel,
       page: 'development',
-      cta: 'View Priorities',
+      cta: copy.pillars.devCta,
     },
   ];
 
@@ -110,11 +112,7 @@ export function HomePage({
       <section className="relative min-h-[620px] lg:min-h-[700px] flex items-end bg-[#143326] overflow-hidden">
         <SafeImage
           src={heroSrc}
-          alt={
-            heroIsConceptual
-              ? 'Conceptual landscape illustration representing rural surroundings in the Sédhiou Region of Senegal'
-              : 'Elevated view of village homes, tall green trees, and a rain-dampened sandy lane in Madina France, Sédhiou Region, Senegal'
-          }
+          alt={copy.heroAlt}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div
@@ -129,17 +127,16 @@ export function HomePage({
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 lg:pb-20">
           <div className="max-w-3xl">
             <p className="text-xs sm:text-sm tracking-[0.2em] uppercase text-[#F0D99B] font-medium mb-4">
-              {settings?.addressLabel || 'Sédhiou Region, Senegal'}
+              {settings?.addressLabel || copy.regionValue}
             </p>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-[0.04em] text-white leading-[1.03]">
               {settings?.heroTitle || 'MADINA FRANCE'}
             </h1>
             <p className="mt-4 font-serif italic text-2xl sm:text-3xl text-[#F7EED5]">
-              {settings?.heroSlogan || 'Our Village. Our Heritage. Our Future.'}
+              {settings?.heroSlogan}
             </p>
             <p className="mt-5 text-base sm:text-lg text-[#EEEAE0] leading-relaxed max-w-2xl">
-              {settings?.heroDescription ||
-                'Discover the community, people, surroundings and development aspirations of Madina France, Senegal.'}
+              {settings?.heroDescription}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
@@ -148,7 +145,7 @@ export function HomePage({
                 onClick={() => onNavigate('explore')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#C49A45] text-[#143326] text-sm font-semibold hover:bg-[#D5AE5D] transition-colors cursor-pointer"
               >
-                Explore Our Village
+                {copy.exploreOurVillage}
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
@@ -157,7 +154,7 @@ export function HomePage({
                 onClick={() => onNavigate('about')}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white/15 backdrop-blur-xs border border-white/55 text-white text-sm font-medium hover:bg-white/25 transition-colors cursor-pointer"
               >
-                Discover Our Community
+                {copy.discoverOurCommunity}
               </button>
 
               <a
@@ -167,16 +164,14 @@ export function HomePage({
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-[#E5C989]/70 text-[#F7EED5] text-sm font-medium hover:bg-white/10 transition-colors"
               >
                 <MapPin className="w-4 h-4" aria-hidden="true" />
-                View on Google Maps
-                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                {copy.viewOnGoogleMaps}
+                <ExternalLink className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           <p className="mt-10 text-xs text-[#CFC9BC] max-w-xl">
-            {heroIsConceptual
-              ? 'Visual note: Regional landscape illustration shown pending official photographs of Madina France.'
-              : 'Authentic photograph of Madina France.'}
+            {heroIsConceptual ? copy.conceptualHeroNote : copy.authenticHeroNote}
           </p>
         </div>
       </section>
@@ -186,26 +181,31 @@ export function HomePage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           <div className="lg:col-span-5">
             <p className="text-xs tracking-[0.16em] uppercase text-[#8B681F] font-medium">
-              Official Community Portal
+              {copy.officialCommunityPortal}
             </p>
             <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-semibold text-[#143326] leading-tight">
-              {homeIntro?.title || 'Welcome to Madina France'}
+              {homeIntro?.title}
             </h2>
           </div>
 
           <div className="lg:col-span-7 space-y-5">
             <p className="text-base sm:text-lg leading-[1.8] text-[#333A35]">
-              {homeIntro?.body ||
-                'Madina France is a village community located in the Sédhiou Region of Senegal. This official digital home connects residents, diaspora families, visitors, and development partners around verified village information, local heritage, education, and practical future priorities.'}
+              {homeIntro?.body}
             </p>
             <div className="pt-4 border-t border-[#E4DDD0] grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#5A615C]">Region</p>
-                <p className="mt-1 font-medium text-[#143326]">Sédhiou, Senegal</p>
+                <p className="text-xs uppercase tracking-wider text-[#5A615C]">
+                  {copy.regionLabel}
+                </p>
+                <p className="mt-1 font-medium text-[#143326]">{copy.regionValue}</p>
               </div>
               <div>
-                <p className="text-xs uppercase tracking-wider text-[#5A615C]">Current Projects</p>
-                <p className="mt-1 font-medium text-[#143326]">None currently active</p>
+                <p className="text-xs uppercase tracking-wider text-[#5A615C]">
+                  {copy.currentProjectsLabel}
+                </p>
+                <p className="mt-1 font-medium text-[#143326]">
+                  {copy.currentProjectsValue}
+                </p>
               </div>
             </div>
           </div>
@@ -218,16 +218,13 @@ export function HomePage({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <p className="text-xs tracking-[0.16em] uppercase text-[#8B681F] font-medium">
-                Explore the Website
+                {copy.exploreWebsite}
               </p>
               <h2 className="mt-2 font-serif text-4xl font-semibold text-[#143326]">
-                Four Pillars of Our Community
+                {copy.fourPillars}
               </h2>
             </div>
-            <p className="text-sm text-[#5A615C] max-w-sm">
-              Authentic village photographs paired with verified community facts and
-              proposed future priorities.
-            </p>
+            <p className="text-sm text-[#5A615C] max-w-sm">{copy.fourPillarsSub}</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -275,17 +272,13 @@ export function HomePage({
             <div className="lg:col-span-6 relative min-h-[300px] lg:min-h-[420px]">
               <SafeImage
                 src={cleanWaterProject.imageUrl || HERO_FALLBACK}
-                alt={
-                  cleanWaterProject.isConceptualImage
-                    ? 'Conceptual illustration of a proposed solar-powered borehole, elevated green water storage tank, solar panel array, and concrete community standpipe kiosk in a rural village setting similar to Madina France'
-                    : 'Panoramic view across green farmland toward the village of Madina France, Sédhiou Region, Senegal'
-                }
+                alt={copy.cleanWaterTitle}
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-3 left-3 right-3 sm:right-auto bg-[#0E241B]/90 px-3 py-1.5 text-[11px] text-[#E5C989] tracking-wide">
                 {cleanWaterProject.isConceptualImage
-                  ? 'Conceptual Illustration — Proposed Project (Not Yet Built)'
-                  : 'Madina France — Proposed Project Area'}
+                  ? copy.conceptualBadgeHome
+                  : copy.proposedAreaBadge}
               </div>
             </div>
 
@@ -293,26 +286,21 @@ export function HomePage({
               <div className="flex flex-wrap items-center gap-3 text-xs tracking-[0.14em] uppercase">
                 <span className="inline-flex items-center gap-1.5 text-[#E5C989]">
                   <Droplets className="w-3.5 h-3.5" aria-hidden="true" />
-                  Priority Focus
+                  {copy.priorityFocus}
                 </span>
                 <span className="border border-[#C49A45]/70 text-[#F2E6C8] px-2.5 py-0.5">
-                  {cleanWaterProject.status}
+                  {copy.development.proposedProjectBadge}
                 </span>
               </div>
 
               <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
-                Madina France Clean Water Initiative
+                {copy.cleanWaterTitle}
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#DCD6C8]">
-                A proposed community water development initiative aimed at improving access
-                to safe and reliable drinking water through a properly constructed borehole,
-                solar-powered pumping system, elevated storage tank and community
-                distribution points.
+                {copy.cleanWaterDesc}
               </p>
               <p className="mt-3 text-xs leading-relaxed text-[#B9B3A5]">
-                Current reality: Madina France does not currently have borehole
-                infrastructure. Residents rely on traditional wells with ropes and
-                containers.
+                {copy.cleanWaterReality}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -321,7 +309,7 @@ export function HomePage({
                   onClick={() => onNavigate('development')}
                   className="inline-flex items-center gap-2 px-6 py-3 bg-[#C49A45] text-[#143326] text-sm font-semibold hover:bg-[#D5AE5D] transition-colors cursor-pointer"
                 >
-                  Read Water Initiative Details
+                  {copy.readWaterDetails}
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
@@ -335,10 +323,10 @@ export function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-10">
             <p className="text-xs tracking-[0.16em] uppercase text-[#8B681F] font-medium">
-              Find Us
+              {copy.findUs}
             </p>
             <h2 className="mt-2 font-serif text-4xl font-semibold text-[#143326]">
-              Madina France on Google Maps
+              {copy.mapsHeading}
             </h2>
           </div>
           <GoogleMapSection
