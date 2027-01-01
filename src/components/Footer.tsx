@@ -1,4 +1,5 @@
 import { ExternalLink, MapPin, Mail, Phone } from 'lucide-react';
+import { AccountSignup } from './AccountSignup';
 import type { PageId, PublicSiteSettings } from '../types/cms';
 import { useLanguage } from '../i18n/LanguageContext';
 import { NAV_LINKS_BY_LANG, UI_COPY } from '../i18n/ui';
@@ -132,6 +133,8 @@ export function Footer({ settings, onNavigate }: FooterProps) {
             </div>
           </div>
         </div>
+
+        <AccountSignup />
 
         <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#B9B3A5]">
           <p>
